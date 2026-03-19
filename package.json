@@ -4,7 +4,7 @@
 	"private": true,
 	"scripts": {
 		"deploy": "wrangler deploy",
-		"dev": "wrangler dev --port 8000",
+		"dev": "wrangler dev --env development --port 8000",
 		"start": "wrangler dev --port 8000",
 		"test": "vitest",
 		"cf-typegen": "wrangler types"

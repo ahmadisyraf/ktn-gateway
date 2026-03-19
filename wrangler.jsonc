@@ -7,8 +7,24 @@
 		"enabled": true,
 	},
 	"compatibility_flags": ["nodejs_compat"],
-	"services": [{ "binding": "CUSTOMER_SERVICE", "service": "ktn-customer-service" }],
+	"services": [
+		{ "binding": "CUSTOMER_SERVICE", "service": "ktn-customer-service" },
+		{ "binding": "AUTH_SERVICE", "service": "ktn-authentication-service" },
+	],
 	"vars": {
 		"GATEWAY_SECRET_KEY": "lu&i6vywoM@s@l0y",
+		"ENVIRONMENT": "production",
+	},
+	"env": {
+		"development": {
+			"services": [
+				{ "binding": "CUSTOMER_SERVICE", "service": "ktn-customer-service-development" },
+				{ "binding": "AUTH_SERVICE", "service": "ktn-authentication-service-development" },
+			],
+			"vars": {
+				"GATEWAY_SECRET_KEY": "lu&i6vywoM@s@l0y",
+				"ENVIRONMENT": "development",
+			},
+		},
 	},
 }
